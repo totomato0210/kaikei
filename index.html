@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>会計</title>
+  <meta name="theme-color" content="#1d3557">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="会計">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/print.css">
+</head>
+<body>
+  <nav class="tabs" role="tablist" aria-label="画面の切り替え">
+    <button type="button" role="tab" id="tab-register" aria-controls="view-register">会計</button>
+    <button type="button" role="tab" id="tab-daily" aria-controls="view-daily">日ごとの売上</button>
+    <button type="button" role="tab" id="tab-monthly" aria-controls="view-monthly">月末まとめ</button>
+    <button type="button" role="tab" id="tab-artists" aria-controls="view-artists">作家の登録</button>
+  </nav>
+  <div id="backup-reminder" class="banner" hidden>
+    <p>7日以上、記録の控えを取っていません。タブレットが壊れると売上の記録が失われます。</p>
+    <button type="button">控えの画面を開く</button>
+  </div>
+  <div id="failure" class="banner is-failure" role="alert" hidden>
+    <p>処理に失敗しました。もう一度試し、直らなければアプリを開き直してください。</p>
+    <button type="button">閉じる</button>
+  </div>
+  <main>
+    <section id="view-register" role="tabpanel" aria-labelledby="tab-register"></section>
+    <section id="view-daily" role="tabpanel" aria-labelledby="tab-daily" hidden></section>
+    <section id="view-monthly" role="tabpanel" aria-labelledby="tab-monthly" hidden></section>
+    <section id="view-artists" role="tabpanel" aria-labelledby="tab-artists" hidden>
+      <div id="artists"></div>
+      <div id="backup" class="backup"></div>
+    </section>
+  </main>
+  <div id="print-area"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* 画面では用紙を隠し、印刷では用紙だけを出す */
+@media screen {
+  #print-area { display: none; }
+}
+
+@page { size: A4 portrait; margin: 15mm; }
+
+@media print {
+  html, body { display: block; height: auto; background: #fff; color: #000; font-size: 12pt; }
+  body > :not(#print-area) { display: none !important; }
+  .sheet + .sheet { break-before: page; }
+  .sheet thead { display: table-header-group; }
+  .sheet tr { break-inside: avoid; }
+  .sheet-total { break-before: avoid; }
+}
